@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TOPDIM - yo'qolgan va topilgan buyumlarni izlash platformasi">
+    <title>TOPDIM | Yo'qolgan buyumlar platformasi</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="#" class="logo">
+                TOP<span>DIM</span>
+                <small>Find what matters</small>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home">Bosh sahifa</a>
+                <a href="#items">E'lonlar</a>
+                <a href="#about">Biz haqimizda</a>
+            </nav>
+
+            <button class="add-button" id="openForm">
+                + E'lon berish
+            </button>
+
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+
+            <span class="hero-label">TOPDIM PLATFORMASIGA XUSH KELIBSIZ</span>
+
+            <h1>
+                Yo'qolgan narsangizni
+                <span>birgalikda topamiz!</span>
+            </h1>
+
+            <p>
+                Yo'qolgan yoki topib olingan buyumlarni
+                bizning platformamiz orqali qidiring.
+            </p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Nimani qidiryapsiz?"
+                >
+                <button id="searchButton">Qidirish</button>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#items" class="primary-link">
+                    E'lonlarni ko'rish
+                </a>
+
+                <button class="secondary-link" id="heroAdd">
+                    E'lon joylashtirish
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="statistics">
+        <div class="container stats-grid">
+
+            <div class="stat-card">
+                <h2 id="totalCount">0</h2>
+                <p>Jami e'lonlar</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="lostCount">0</h2>
+                <p>Yo'qolgan buyumlar</p>
+            </div>
+
+            <div class="stat-card">
+                <h2 id="foundCount">0</h2>
+                <p>Topilgan buyumlar</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ITEMS -->
+    <section class="items-section" id="items">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">BIZNING E'LONLAR</span>
+                <h2>Buyumlarni qidiring</h2>
+                <p>Kerakli buyumni osongina toping.</p>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="filters">
+
+                <button class="filter-btn active" data-filter="all">
+                    Barchasi
+                </button>
+
+                <button class="filter-btn" data-filter="lost">
+                    Yo'qolgan
+                </button>
+
+                <button class="filter-btn" data-filter="found">
+                    Topilgan
+                </button>
+
+            </div>
+
+            <!-- CATEGORY -->
+            <div class="category-box">
+
+                <select id="categoryFilter">
+                    <option value="all">Barcha kategoriyalar</option>
+                    <option value="Elektronika">Elektronika</option>
+                    <option value="Hujjatlar">Hujjatlar</option>
+                    <option value="Aksessuarlar">Aksessuarlar</option>
+                    <option value="Kiyimlar">Kiyimlar</option>
+                    <option value="Boshqa">Boshqa</option>
+                </select>
+
+            </div>
+
+            <!-- ITEM CARDS -->
+            <div class="items-grid" id="itemsGrid">
+
+            </div>
+            <p class="empty-message" id="emptyMessage">
+                Hozircha e'lonlar mavjud emas.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+        <div class="container about-content">
+
+            <span class="section-label">BIZ HAQIMIZDA</span>
+
+            <h2>Har bir topilgan buyum — kimningdir quvonchi!</h2>
+
+            <p>
+                TOPDIM — yo'qolgan va topilgan buyumlarni
+                o'z egalariga qaytarishga yordam beruvchi
+                onlayn platforma.
+            </p>
+
+            <p>
+                Biz insonlarga bir-biriga yordam berish
+                imkoniyatini yaratamiz.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ADD ITEM MODAL -->
+    <div class="modal" id="itemModal">
+
+        <div class="modal-content">
+
+            <button class="close-button" id="closeForm">
+                &times;
+            </button>
+
+            <h2>Yangi e'lon joylashtirish</h2>
+
+            <p class="modal-description">
+                Buyum haqida ma'lumot kiriting.
+            </p>
+
+            <form id="itemForm">
+
+                <label for="itemName">Buyum nomi</label>
+                <input
+                    type="text"
+                    id="itemName"
+                    placeholder="Masalan: Telefon"
+                    required
+                >
+
+                <label for="itemType">E'lon turi</label>
+                <select id="itemType" required>
+                    <option value="lost">Yo'qolgan</option>
+                    <option value="found">Topilgan</option>
+                </select>
+
+                <label for="itemCategory">Kategoriya</label>
+                <select id="itemCategory" required>
+                    <option value="">Tanlang</option>
+                    <option value="Elektronika">Elektronika</option>
+                    <option value="Hujjatlar">Hujjatlar</option>
+                    <option value="Aksessuarlar">Aksessuarlar</option>
+                    <option value="Kiyimlar">Kiyimlar</option>
+                    <option value="Boshqa">Boshqa</option>
+                </select>
+
+                <label for="itemLocation">Joylashuv</label>
+                <input
+                    type="text"
+                    id="itemLocation"
+                    placeholder="Masalan: Toshkent shahri"
+                    required
+                >
+
+                <label for="itemDate">Sana</label>
+                <input
+                    type="date"
+                    id="itemDate"
+                    required
+                >
+
+                <label for="itemDescription">Qo'shimcha ma'lumot</label>
+                <textarea
+                    id="itemDescription"
+                    placeholder="Buyum haqida batafsil yozing..."
+                    required
+                ></textarea>
+
+                <label for="itemImage">Rasm havolasi (ixtiyoriy)</label>
+                <input
+                    type="url"
+                    id="itemImage"
+                    placeholder="https://example.com/image.jpg"
+                >
+
+                <button type="submit" class="submit-button">
+                    E'lonni joylashtirish
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+
+            <h2>TOP<span>DIM</span></h2>
+
+            <p>Yo'qolgan narsalar o'z egasini topsin!</p>
+
+            <p class="copyright">
+                © 2026 TOPDIM. Barcha huquqlar himoyalangan.
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
